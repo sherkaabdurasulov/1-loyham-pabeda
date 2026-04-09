@@ -1,0 +1,369 @@
+<!-- mexaniksoat.html - To'liq mexanik soatlar sahifasi (davomi) -->
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mexanik soatlar | Watch Zone</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: linear-gradient(135deg, #0a0a0a, #1a1a2e); font-family: 'Segoe UI', sans-serif; color: white; overflow-x: hidden; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #1a1a1a; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(135deg, #ffd700, #ffb347); border-radius: 10px; }
+        
+        /* Navbar */
+        .navbar { background: rgba(0, 0, 0, 0.95) !important; backdrop-filter: blur(10px); padding: 15px 0; position: sticky; top: 0; z-index: 1000; transition: all 0.3s; }
+        .navbar-brand { background: linear-gradient(135deg, #ffd700, #ffed4e); -webkit-background-clip: text; background-clip: text; color: transparent !important; font-weight: 800; font-size: 1.8rem; letter-spacing: 1px; }
+        .navbar-nav .nav-link { color: #fff !important; font-weight: 600; transition: all 0.3s; margin: 0 10px; position: relative; }
+        .navbar-nav .nav-link::after { content: ''; position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%); width: 0; height: 2px; background: #ffd700; transition: width 0.3s; }
+        .navbar-nav .nav-link:hover::after, .navbar-nav .nav-link.active::after { width: 50%; }
+        .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active { color: #ffd700 !important; transform: translateY(-2px); }
+        .cart-badge { position: relative; }
+        .cart-count { position: absolute; top: -8px; right: -12px; background: #ff4444; color: white; border-radius: 50%; padding: 2px 6px; font-size: 10px; font-weight: bold; animation: pulse 1.5s infinite; }
+        
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        
+        /* Page Header */
+        .page-header { background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%); padding: 80px 0; text-align: center; position: relative; overflow: hidden; }
+        .page-header::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,215,0,0.08) 2px, transparent 2px); background-size: 40px 40px; animation: moveBg 30s linear infinite; }
+        @keyframes moveBg { 0% { transform: translate(0,0); } 100% { transform: translate(50px,50px); } }
+        .page-header h1 { font-size: 3rem; font-weight: 800; position: relative; z-index: 1; text-shadow: 0 0 20px #ffd700; }
+        .page-header p { font-size: 1.2rem; position: relative; z-index: 1; color: #e0e0e0; }
+        
+        /* Mechanical Cards */
+        .mechanical-card { background: rgba(26, 26, 46, 0.95); backdrop-filter: blur(10px); border: 1px solid rgba(255,215,0,0.3); border-radius: 20px; overflow: hidden; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); height: 100%; }
+        .mechanical-card:hover { transform: translateY(-15px); border-color: #ffd700; box-shadow: 0 0 30px rgba(255,215,0,0.3); }
+        .mechanical-card img { height: 280px; object-fit: cover; width: 100%; transition: transform 0.5s; }
+        .mechanical-card:hover img { transform: scale(1.05); }
+        .mech-price { font-size: 1.5rem; font-weight: 800; color: #ffd700; }
+        .old-price { text-decoration: line-through; color: #999; font-size: 0.9rem; margin-left: 8px; }
+        .btn-mech { background: linear-gradient(135deg, #ffd700, #ffb347); color: #000; border: none; border-radius: 50px; padding: 12px; width: 100%; font-weight: 600; transition: all 0.3s; }
+        .btn-mech:hover { transform: translateY(-3px); box-shadow: 0 0 20px rgba(255,215,0,0.5); color: #000; }
+        .btn-detail-mech { background: transparent; border: 1px solid #ffd700; color: #ffd700; border-radius: 50px; padding: 10px; width: 100%; margin-top: 10px; transition: all 0.3s; }
+        .btn-detail-mech:hover { background: #ffd700; color: #000; transform: translateX(5px); }
+        
+        /* Filter Buttons */
+        .filter-btn { background: transparent; border: 1px solid #ffd700; color: #ffd700; padding: 8px 20px; border-radius: 50px; margin: 5px; transition: all 0.3s; }
+        .filter-btn:hover, .filter-btn.active { background: #ffd700; color: #000; transform: translateY(-2px); }
+        
+        /* Modal */
+        .modal-content { background: linear-gradient(135deg, #1a1a2e, #16213e); color: white; border: 1px solid #ffd700; border-radius: 20px; }
+        .modal-header { border-bottom: 1px solid #ffd700; }
+        .detail-price { font-size: 2rem; color: #ffd700; font-weight: 800; }
+        .spec-list { list-style: none; padding: 0; }
+        .spec-list li { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .spec-list li i { color: #ffd700; width: 30px; }
+        
+        /* Info Section */
+        .info-section { background: rgba(26, 26, 46, 0.8); backdrop-filter: blur(10px); border-radius: 20px; padding: 40px; margin: 50px 0; border: 1px solid rgba(255,215,0,0.2); }
+        .info-icon { font-size: 2rem; color: #ffd700; margin-bottom: 15px; display: inline-block; transition: all 0.3s; }
+        .info-box:hover .info-icon { transform: rotateY(180deg); }
+        .info-box { text-align: center; padding: 20px; transition: all 0.3s; border-radius: 15px; }
+        .info-box:hover { background: rgba(255,215,0,0.1); transform: translateY(-5px); }
+        
+        /* Toast Notification */
+        .toast-notification { position: fixed; bottom: 20px; right: 20px; background: linear-gradient(135deg, #ffd700, #ffb347); color: #000; padding: 12px 24px; border-radius: 50px; font-weight: 600; z-index: 9999; animation: slideInRight 0.3s ease; box-shadow: 0 5px 20px rgba(0,0,0,0.3); }
+        @keyframes slideInRight { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        
+        footer { background: #000; padding: 50px 0 20px; margin-top: 60px; }
+        footer h5 { color: #ffd700; margin-bottom: 20px; }
+        footer a { color: #ccc; text-decoration: none; transition: all 0.3s; }
+        footer a:hover { color: #ffd700; padding-left: 5px; }
+        .social-icons a { display: inline-block; width: 35px; height: 35px; background: rgba(255,255,255,0.1); border-radius: 50%; text-align: center; line-height: 35px; margin-right: 8px; transition: all 0.3s; }
+        .social-icons a:hover { background: #ffd700; color: #000; transform: translateY(-3px); }
+        
+        @media (max-width: 768px) { .page-header h1 { font-size: 2rem; } .filter-btn { padding: 5px 12px; font-size: 12px; } }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg fixed-top shadow">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">WATCH ZONE</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Asosiy</a></li>
+                <li class="nav-item"><a class="nav-link" href="mexaniksoat.html">Mexanik</a></li>
+                <li class="nav-item"><a class="nav-link" href="rolexsoatler.html">Rolex</a></li>
+                <li class="nav-item"><a class="nav-link" href="smartwtch.html">Smart Watch</a></li>
+                <li class="nav-item"><a class="nav-link" href="chegirmasoat.html">Chegirmalar</a></li>
+                <li>            <div class="d-flex align-items-center gap-3">
+                <a href="savat.html" class="text-white position-relative fs-5">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.6rem;">0</span>
+                </a>
+                <a href="adminpanel.html" id="adminLink" class="btn btn-gold btn-sm px-3" style="display: none;">Admin</a>
+                
+                <!-- Foydalanuvchi dropdown menyusi (Kirish/Chiqish) -->
+                <div class="dropdown user-dropdown">
+                    <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="background: transparent; border: 1px solid #ffd700; color: #ffd700; border-radius: 50px; padding: 5px 15px;">
+                        <i class="fas fa-user me-1"></i> <span id="userNameDisplay">Profil</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
+                        <li id="loginMenuItem"><a class="dropdown-item" href="admin.html"><i class="fas fa-sign-in-alt me-2"></i>Chiqish</a></li>
+                        <li id="logoutMenuItem" style="display: none;"><a class="dropdown-item" href="#" onclick="logoutFromSite()"><i class="fas fa-sign-out-alt me-2"></i>Chiqish</a></li>
+                    </ul>
+                </div>
+            </div></li>
+            </ul>
+            <div class="d-flex align-items-center gap-3">
+                <a href="savat.html" class="text-white position-relative fs-5">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.6rem;">0</span>
+                </a>
+                <a href="adminpanel.html" id="adminLink" class="btn btn-gold btn-sm px-3" style="display: none;">Admin</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+    <div class="page-header">
+        <div class="container">
+            <h1 class="animate__animated animate__zoomIn"><i class="fas fa-cog me-3"></i>Mexanik soatlar</h1>
+            <p class="animate__animated animate__fadeInUp">An'anaviy soatsozlik san'ati va mukammallik</p>
+        </div>
+    </div>
+
+    <div class="container py-4">
+        <!-- Filter buttons -->
+        <div class="text-center mb-4">
+            <button class="filter-btn active" data-filter="all">Barchasi</button>
+            <button class="filter-btn" data-filter="Luxury">Luxury</button>
+            <button class="filter-btn" data-filter="Sport">Sport</button>
+            <button class="filter-btn" data-filter="Classic">Classic</button>
+        </div>
+        
+        <div class="row g-4" id="productsContainer"></div>
+        
+        <!-- Info Section -->
+        <div class="info-section">
+            <div class="row">
+                <div class="col-md-3 col-6">
+                    <div class="info-box"><i class="fas fa-cogs info-icon"></i><h5>Mexanik harakat</h5><p class="small">An'anaviy soatsozlik</p></div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="info-box"><i class="fas fa-gem info-icon"></i><h5>Safir oyna</h5><p class="small">Chizilishga chidamli</p></div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="info-box"><i class="fas fa-water info-icon"></i><h5>Suv o'tkazmaslik</h5><p class="small">100m - 300m</p></div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="info-box"><i class="fas fa-charging-station info-icon"></i><h5>Quvvat zaxirasi</h5><p class="small">40-70 soat</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="productModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle"><i class="fas fa-info-circle me-2" style="color:#ffd700"></i>Mahsulot ma'lumotlari</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img id="modalImg" src="" class="img-fluid rounded" alt="" style="width:100%; border-radius:15px;">
+                        </div>
+                        <div class="col-md-6">
+                            <h3 id="modalProductName"></h3>
+                            <p class="detail-price" id="modalPrice"></p>
+                            <p id="modalDescription"></p>
+                            <h5><i class="fas fa-list-ul me-2" style="color:#ffd700"></i>Texnik xususiyatlari:</h5>
+                            <ul id="modalSpecs" class="spec-list"></ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Yopish</button>
+                    <button class="btn-mech" id="modalAddToCart" style="width: auto; padding: 10px 25px;"><i class="fas fa-shopping-cart me-2"></i>Savatga qo'shish</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5><i class="fas fa-clock me-2"></i>Watch Zone</h5>
+                    <p class="small">Eng sifatli mexanik soatlarni eng qulay narxlarda taklif etamiz. 2020-yildan buyon soat ixlosmandlariga xizmat ko'rsatamiz.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Tez menyu</h5>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="index.html"><i class="fas fa-chevron-right me-2"></i>Bosh sahifa</a></li>
+                        <li class="mb-2"><a href="rolexsoatler.html"><i class="fas fa-chevron-right me-2"></i>Rolex soatlar</a></li>
+                        <li class="mb-2"><a href="smartwtch.html"><i class="fas fa-chevron-right me-2"></i>Smart watch</a></li>
+                        <li class="mb-2"><a href="mexaniksoat.html"><i class="fas fa-chevron-right me-2"></i>Mexanik soatlar</a></li>
+                        <li class="mb-2"><a href="chegirmasoat.html"><i class="fas fa-chevron-right me-2"></i>Chegirmalar</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Bog'lanish</h5>
+                    <p class="small mb-2"><i class="fas fa-phone me-2"></i> +998 90 123 45 67</p>
+                    <p class="small mb-2"><i class="fas fa-envelope me-2"></i> info@watchzone.uz</p>
+                    <p class="small mb-2"><i class="fas fa-map-marker-alt me-2"></i> Toshkent sh., Amir Temur ko'chasi 15</p>
+                    <p class="small mt-3"><i class="fas fa-clock me-2"></i> Ish vaqti: 09:00 - 21:00</p>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center mt-3">
+                <p class="small mb-0">&copy; 2025 Watch Zone. Barcha huquqlar himoyalangan. | Barcha soatlar original va kafolatli</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Mexanik soatlar ma'lumotlari
+        const mechanicalWatches = [
+            { id: 401, name: "Omega Seamaster 300", price: 5800, oldPrice: 6500, category: "Luxury", img: "https://images.unsplash.com/photo-1533139502658-0198f920d8e8?w=500", description: "Klassik dizayn, Master Chronometer, 300m suv o'tkazmaslik. Omega Seamaster 300 - bu klassik sho'ng'ish soati bo'lib, 1957-yilda taqdim etilgan.", specs: ["Mexanizm: Master Chronometer Calibre 8806", "Quvvat zaxirasi: 55 soat", "Suv o'tkazmaslik: 300 metr", "Korpus: Zanglamaydigan po'lat", "Diameter: 41 mm", "Kafolat: 5 yil"] },
+            { id: 402, name: "Tag Heuer Monaco", price: 6200, oldPrice: 6900, category: "Sport", img: "https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?w=500", description: "Kvadrat korpus, xronograf, mashhur model. Tag Heuer Monaco - dunyodagi birinchi kvadrat avtomobil xronografi.", specs: ["Mexanizm: Calibre 11 avtomatik", "Quvvat zaxirasi: 40 soat", "Suv o'tkazmaslik: 100 metr", "Korpus: Zanglamaydigan po'lat", "Diameter: 39 mm", "Kafolat: 2 yil"] },
+            { id: 403, name: "Breitling Navitimer B01", price: 7500, oldPrice: 8200, category: "Luxury", img: "https://images.unsplash.com/photo-1622434641406-a158123450f9?w=500", description: "Aviation tarixi, hisoblash bezeli, 70 soat quvvat zaxirasi.", specs: ["Mexanizm: Breitling B01 avtomatik", "Quvvat zaxirasi: 70 soat", "Suv o'tkazmaslik: 30 metr", "Korpus: Zanglamaydigan po'lat", "Diameter: 43 mm", "Kafolat: 5 yil"] },
+            { id: 404, name: "IWC Portugieser", price: 8900, oldPrice: 9800, category: "Classic", img: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500", description: "Elegant dizayn, 7 kunlik quvvat zaxirasi.", specs: ["Mexanizm: IWC 52010 kalibr", "Quvvat zaxirasi: 7 kun (168 soat)", "Suv o'tkazmaslik: 30 metr", "Korpus: 18K oltin/po'lat", "Diameter: 42 mm", "Kafolat: 8 yil"] },
+            { id: 405, name: "Zenith El Primero", price: 7200, oldPrice: 7800, category: "Sport", img: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=500", description: "Dunyodagi eng tez mexanik xronograf.", specs: ["Mexanizm: El Primero 400 avtomatik", "Chastota: 36,000 vph (5 Hz)", "Quvvat zaxirasi: 50 soat", "Suv o'tkazmaslik: 100 metr", "Korpus: Zanglamaydigan po'lat", "Diameter: 42 mm"] },
+            { id: 406, name: "Grand Seiko Spring Drive", price: 6500, oldPrice: 7200, category: "Classic", img: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=500", description: "Yapon soatsozligi, noyob mexanizm.", specs: ["Mexanizm: Spring Drive 9R65", "Aniqlik: ±1 sekund/kun", "Quvvat zaxirasi: 72 soat", "Suv o'tkazmaslik: 200 metr", "Korpus: Zaruriy po'lat", "Diameter: 40.5 mm"] },
+            { id: 407, name: "Patek Philippe Calatrava", price: 18500, oldPrice: 21000, category: "Luxury", img: "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=500", description: "Eng nufuzli soat brendi, minimalist dizayn.", specs: ["Mexanizm: Caliber 240", "Quvvat zaxirasi: 48 soat", "Korpus: 18K oltin", "Diameter: 39 mm", "Suv o'tkazmaslik: 30 metr"] },
+            { id: 408, name: "Audemars Piguet Royal Oak", price: 22500, oldPrice: 25000, category: "Luxury", img: "https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=500", description: "Sakkizburchak korpus, ikonik dizayn.", specs: ["Mexanizm: Caliber 4302", "Quvvat zaxirasi: 70 soat", "Korpus: Zanglamaydigan po'lat", "Diameter: 41 mm", "Suv o'tkazmaslik: 50 metr"] }
+        ];
+        
+        let currentProduct = null;
+        let currentFilter = "all";
+        
+        // Mahsulotlarni ko'rsatish
+        function loadProducts(filter = "all") {
+            let container = document.getElementById('productsContainer');
+            if (!container) return;
+            
+            let filteredProducts = filter === "all" ? mechanicalWatches : mechanicalWatches.filter(w => w.category === filter);
+            
+            if (filteredProducts.length === 0) {
+                container.innerHTML = `<div class="col-12 text-center"><p class="text-muted">Bu kategoriyada mahsulot topilmadi</p></div>`;
+                return;
+            }
+            
+            container.innerHTML = '';
+            filteredProducts.forEach(product => {
+                container.innerHTML += `
+                    <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                        <div class="mechanical-card">
+                            <img src="${product.img}" onerror="this.src='https://via.placeholder.com/400x280?text=Mechanical+Watch'" alt="${product.name}">
+                            <div class="p-4">
+                                <h5 class="card-title">${product.name}</h5>
+                                <p class="card-text text-muted small">${product.description.substring(0, 80)}...</p>
+                                <div class="mech-price">$${product.price.toLocaleString()}<span class="old-price">$${product.oldPrice.toLocaleString()}</span></div>
+                                <button class="btn-mech mt-3" onclick="addToCart(${JSON.stringify(product).replace(/"/g, '&quot;')})"><i class="fas fa-shopping-cart me-2"></i>Sotib olish</button>
+                                <button class="btn-detail-mech" onclick="showProductDetail(${JSON.stringify(product).replace(/"/g, '&quot;')})">Batafsil ma'lumot <i class="fas fa-arrow-right ms-2"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+        
+        // Savatga qo'shish
+        function addToCart(product) {
+            let cart = JSON.parse(localStorage.getItem('watchCart') || '[]');
+            let existing = cart.find(item => item.id === product.id);
+            if (existing) {
+                existing.quantity = (existing.quantity || 1) + 1;
+            } else {
+                cart.push({...product, quantity: 1});
+            }
+            localStorage.setItem('watchCart', JSON.stringify(cart));
+            updateCartCount();
+            showNotification(`${product.name} savatga qo'shildi! ✅`);
+        }
+        
+        // Mahsulot detallarini ko'rsatish
+        function showProductDetail(product) {
+            currentProduct = product;
+            document.getElementById('modalTitle').innerHTML = `<i class="fas fa-info-circle me-2" style="color:#ffd700"></i>${product.name}`;
+            document.getElementById('modalImg').src = product.img;
+            document.getElementById('modalProductName').innerText = product.name;
+            document.getElementById('modalPrice').innerText = '$' + product.price.toLocaleString();
+            document.getElementById('modalDescription').innerText = product.description;
+            
+            let specsHtml = '';
+            product.specs.forEach(spec => {
+                specsHtml += `<li><i class="fas fa-check-circle me-2"></i>${spec}</li>`;
+            });
+            document.getElementById('modalSpecs').innerHTML = specsHtml;
+            new bootstrap.Modal(document.getElementById('productModal')).show();
+        }
+        
+        // Modal orqali savatga qo'shish
+        document.getElementById('modalAddToCart')?.addEventListener('click', function() {
+            if (currentProduct) {
+                addToCart(currentProduct);
+                bootstrap.Modal.getInstance(document.getElementById('productModal')).hide();
+            }
+        });
+        
+        // Savat sonini yangilash
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('watchCart') || '[]');
+            let count = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+            let cartCountElem = document.getElementById('cartCount');
+            if (cartCountElem) cartCountElem.innerText = count;
+        }
+        
+        // Bildirishnoma
+        function showNotification(message) {
+            let notification = document.createElement('div');
+            notification.className = 'toast-notification';
+            notification.innerHTML = `<i class="fas fa-check-circle me-2"></i>${message}`;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 2000);
+        }
+        
+        // Filter tugmalari
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentFilter = this.getAttribute('data-filter');
+                loadProducts(currentFilter);
+            });
+        });
+        
+        // Sahifa yuklanganda
+        updateCartCount();
+        loadProducts("all");
+        
+        // AOS animatsiyasi uchun (ixtiyoriy)
+        const style = document.createElement('style');
+        style.textContent = `[data-aos] { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; } [data-aos].aos-animate { opacity: 1; transform: translateY(0); }`;
+        document.head.appendChild(style);
+        
+        // Animatsiyani kuzatish
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('aos-animate');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('[data-aos]').forEach(el => observer.observe(el));
+    </script>
+    <script src="js.js"></script>
+</body>
+</html>

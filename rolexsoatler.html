@@ -1,0 +1,201 @@
+<!-- rolexsoatler.html - yangilangan (savat va to'liq ma'lumot bilan) -->
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rolex soatlar | Watch Zone</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: linear-gradient(135deg, #0a0a0a, #1a1a2e); font-family: 'Segoe UI', sans-serif; color: white; }
+        .navbar { background: rgba(0, 0, 0, 0.95) !important; backdrop-filter: blur(10px); padding: 15px 0; }
+        .navbar-brand { background: linear-gradient(135deg, #ffd700, #ffed4e); -webkit-background-clip: text; background-clip: text; color: transparent !important; font-weight: 800; font-size: 1.8rem; }
+        .navbar-nav .nav-link { color: #fff !important; font-weight: 600; transition: all 0.3s; margin: 0 10px; }
+        .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active { color: #ffd700 !important; }
+        .cart-badge { position: relative; }
+        .cart-count { position: absolute; top: -8px; right: -12px; background: #ff4444; color: white; border-radius: 50%; padding: 2px 6px; font-size: 10px; font-weight: bold; }
+        .watch-card { background: linear-gradient(135deg, #1a1a2e, #16213e); border-radius: 20px; overflow: hidden; transition: all 0.4s; margin-bottom: 30px; border: 1px solid rgba(255,215,0,0.2); }
+        .watch-card:hover { transform: translateY(-10px); border-color: #ffd700; }
+        .watch-card img { height: 280px; object-fit: cover; width: 100%; }
+        .watch-price { font-size: 1.5rem; font-weight: 700; color: #ffd700; }
+        .btn-add-cart { background: linear-gradient(135deg, #ffd700, #ffb347); color: #000; border: none; border-radius: 50px; padding: 10px 20px; font-weight: 600; width: 100%; transition: all 0.3s; }
+        .btn-add-cart:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255,215,0,0.3); }
+        .btn-detail { background: transparent; border: 1px solid #ffd700; color: #ffd700; border-radius: 50px; padding: 10px 20px; width: 100%; margin-top: 10px; transition: all 0.3s; }
+        .btn-detail:hover { background: #ffd700; color: #000; }
+        .modal-content { background: linear-gradient(135deg, #1a1a2e, #16213e); color: white; border: 1px solid #ffd700; }
+        .detail-price { font-size: 2rem; color: #ffd700; font-weight: 800; }
+        footer { background: #000; padding: 40px 0 20px; margin-top: 50px; }
+        footer h5 { color: #ffd700; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg fixed-top shadow">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">WATCH ZONE</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Asosiy</a></li>
+                <li class="nav-item"><a class="nav-link" href="mexaniksoat.html">Mexanik</a></li>
+                <li class="nav-item"><a class="nav-link" href="rolexsoatler.html">Rolex</a></li>
+                <li class="nav-item"><a class="nav-link" href="smartwtch.html">Smart Watch</a></li>
+                <li class="nav-item"><a class="nav-link" href="chegirmasoat.html">Chegirmalar</a></li>
+                <li>            <div class="d-flex align-items-center gap-3">
+                <a href="savat.html" class="text-white position-relative fs-5">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.6rem;">0</span>
+                </a>
+                <a href="adminpanel.html" id="adminLink" class="btn btn-gold btn-sm px-3" style="display: none;">Admin</a>
+                
+                <!-- Foydalanuvchi dropdown menyusi (Kirish/Chiqish) -->
+                <div class="dropdown user-dropdown">
+                    <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="background: transparent; border: 1px solid #ffd700; color: #ffd700; border-radius: 50px; padding: 5px 15px;">
+                        <i class="fas fa-user me-1"></i> <span id="userNameDisplay">Profil</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
+                        <li id="loginMenuItem"><a class="dropdown-item" href="admin.html"><i class="fas fa-sign-in-alt me-2"></i>Kirish</a></li>
+                        <li id="logoutMenuItem" style="display: none;"><a class="dropdown-item" href="#" onclick="logoutFromSite()"><i class="fas fa-sign-out-alt me-2"></i>Chiqish</a></li>
+                    </ul>
+                </div>
+            </div></li>
+            </ul>
+            <div class="d-flex align-items-center gap-3">
+                <a href="savat.html" class="text-white position-relative fs-5">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.6rem;">0</span>
+                </a>
+                <a href="adminpanel.html" id="adminLink" class="btn btn-gold btn-sm px-3" style="display: none;">Admin</a>
+            </div>
+        </div>
+    </div>
+</nav>
+<br><br><br>
+    <div class="container py-5">
+        <h1 class="text-center mb-5" style="background: linear-gradient(135deg, #ffd700, #ffed4e); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 800;"><i class="fas fa-crown me-3"></i>Rolex Kolleksiyasi</h1>
+        <div class="row" id="productsContainer"></div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="productModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">Mahsulot ma'lumotlari</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6"><img id="modalImg" src="" class="img-fluid rounded" alt=""></div>
+                        <div class="col-md-6">
+                            <h3 id="modalProductName"></h3>
+                            <p class="detail-price" id="modalPrice"></p>
+                            <p id="modalDescription"></p>
+                            <h5>Xususiyatlari:</h5>
+                            <ul id="modalSpecs" class="list-unstyled"></ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Yopish</button>
+                    <button class="btn-add-cart" id="modalAddToCart" style="width: auto; padding: 10px 25px;">Savatga qo'shish</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container"><div class="text-center"><p class="small mb-0">&copy; 2025 Watch Zone</p></div></div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentProduct = null;
+        
+        const rolexWatches = [
+            { id: 101, name: "Rolex Submariner Gold", price: 12500, img: "https://i.ytimg.com/vi/Xo9ZabYdCFQ/maxresdefault.jpg", description: "Rolex Submariner - 1953-yilda taqdim etilgan klassik sho'ng'ich soati. 18K oltin korpus, keramik bezel.", specs: ["Mexanizm: Avtomatik Caliber 3235", "Quvvat zaxirasi: 70 soat", "Suv o'tkazmaslik: 300m", "Korpus: 18K oltin"] },
+            { id: 102, name: "Rolex Daytona Black", price: 14200, img: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=500", description: "Rolex Daytona - poyga soati, xronograf funksiyasi bilan.", specs: ["Mexanizm: Caliber 4131", "Quvvat: 72 soat", "Xronograf: Ha", "Takimetr shkalasi"] },
+            { id: 103, name: "Rolex Datejust Silver", price: 9800, img: "https://images.unsplash.com/photo-1533139502658-0198f920d8e8?w=500", description: "Rolex Datejust - siklop linzali kalendar, elegant dizayn.", specs: ["Mexanizm: Caliber 3235", "Siklop linza", "Suv o'tkazmaslik: 100m", "Korpus: Oq oltin"] },
+            { id: 104, name: "Rolex GMT-Master II", price: 15800, img: "https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?w=500", description: "Ikki vaqt zonasini ko'rsatuvchi sayohatchi soati.", specs: ["Ikkilamchi vaqt", "Keramik bezel", "Quvvat: 70 soat", "Suv o'tkazmaslik: 100m"] }
+        ];
+        
+        function loadProducts() {
+            let customProducts = JSON.parse(localStorage.getItem('customProducts') || '[]');
+            let allProducts = [...rolexWatches, ...customProducts.filter(p => p.category === 'Rolex')];
+            let container = document.getElementById('productsContainer');
+            if (!container) return;
+            
+            if (allProducts.length === 0) {
+                container.innerHTML = '<div class="col-12 text-center"><p>Hozircha mahsulot yo\'q</p></div>';
+                return;
+            }
+            
+            container.innerHTML = '';
+            allProducts.forEach(product => {
+                container.innerHTML += `
+                    <div class="col-md-6 col-lg-4">
+                        <div class="watch-card">
+                            <img src="${product.img}" onerror="this.src='https://via.placeholder.com/400x280?text=No+Image'" alt="${product.name}">
+                            <div class="p-4">
+                                <h4 class="text-white">${product.name}</h4>
+                                <p class="text-muted small">${product.description?.substring(0, 80) || 'Premium Rolex soati'}...</p>
+                                <div class="watch-price">$${product.price.toLocaleString()}</div>
+                                <button class="btn-add-cart mt-3" onclick="addToCartFromPage(${JSON.stringify(product).replace(/"/g, '&quot;')})"><i class="fas fa-shopping-cart me-2"></i>Savatga qo'shish</button>
+                                <button class="btn-detail" onclick="showProductDetail(${JSON.stringify(product).replace(/"/g, '&quot;')})"><i class="fas fa-info-circle me-2"></i>Batafsil</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+        
+        function addToCartFromPage(product) {
+            let cart = JSON.parse(localStorage.getItem('watchCart') || '[]');
+            let existing = cart.find(item => item.id === product.id);
+            if (existing) {
+                existing.quantity = (existing.quantity || 1) + 1;
+            } else {
+                cart.push({...product, quantity: 1});
+            }
+            localStorage.setItem('watchCart', JSON.stringify(cart));
+            updateCartCount();
+            alert(`${product.name} savatga qo'shildi!`);
+        }
+        
+        function showProductDetail(product) {
+            currentProduct = product;
+            document.getElementById('modalTitle').innerText = product.name;
+            document.getElementById('modalImg').src = product.img;
+            document.getElementById('modalProductName').innerText = product.name;
+            document.getElementById('modalPrice').innerText = '$' + product.price.toLocaleString();
+            document.getElementById('modalDescription').innerText = product.description || `${product.name} - sifatli va zamonaviy soat.`;
+            let specsHtml = '';
+            (product.specs || ['Mexanizm: Avtomatik', 'Kafolat: 2 yil']).forEach(spec => {
+                specsHtml += `<li><i class="fas fa-check-circle me-2" style="color:#ffd700"></i>${spec}</li>`;
+            });
+            document.getElementById('modalSpecs').innerHTML = specsHtml;
+            new bootstrap.Modal(document.getElementById('productModal')).show();
+        }
+        
+        document.getElementById('modalAddToCart')?.addEventListener('click', function() {
+            if (currentProduct) {
+                addToCartFromPage(currentProduct);
+                bootstrap.Modal.getInstance(document.getElementById('productModal')).hide();
+            }
+        });
+        
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('watchCart') || '[]');
+            let count = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+            let cartCountElem = document.getElementById('cartCount');
+            if (cartCountElem) cartCountElem.innerText = count;
+        }
+        
+        updateCartCount();
+        loadProducts();
+    </script>
+</body>
+</html>

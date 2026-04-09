@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chegirmalar | Watch Zone</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%); font-family: 'Segoe UI', sans-serif; }
+        
+        .navbar { background: linear-gradient(135deg, #000000 0%, #1a1a2e 100%) !important; box-shadow: 0 5px 20px rgba(0,0,0,0.3); }
+        .navbar-brand { color: #ffd700 !important; font-weight: 700; font-size: 1.5rem; }
+        .navbar-nav .nav-link { color: #e9ecef !important; font-weight: 500; transition: all 0.3s; margin: 0 5px; }
+        .navbar-nav .nav-link:hover { color: #ffd700 !important; transform: translateY(-2px); }
+        .navbar-nav .nav-link.active { color: #ffd700 !important; border-bottom: 2px solid #ffd700; }
+        
+        .discount-header { background: linear-gradient(135deg, #ff0000, #cc0000); padding: 60px 0; text-align: center; color: white; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,0,0,0.4); } 50% { box-shadow: 0 0 0 20px rgba(255,0,0,0); } }
+        .discount-header h1 { font-size: 3rem; font-weight: 800; }
+        .discount-header p { font-size: 1.2rem; }
+        
+        .card { border: none; border-radius: 20px; transition: all 0.4s; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); position: relative; }
+        .card:hover { transform: translateY(-15px); box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+        .card-img-top { height: 250px; object-fit: cover; transition: transform 0.5s; }
+        .card:hover .card-img-top { transform: scale(1.05); }
+        .badge-sale { position: absolute; top: 15px; right: 15px; background: red; color: white; padding: 10px 15px; border-radius: 50px; font-weight: bold; animation: heartBeat 1.5s infinite; z-index: 1; }
+        @keyframes heartBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        .old-price { text-decoration: line-through; color: #999; font-size: 0.9rem; }
+        .new-price { font-size: 1.5rem; font-weight: 800; color: #e74c3c; }
+        .btn-discount { background: linear-gradient(135deg, #e74c3c, #c0392b); border: none; border-radius: 50px; padding: 12px; width: 100%; font-weight: 600; transition: all 0.3s; }
+        .btn-discount:hover { transform: translateY(-3px); box-shadow: 0 0 20px #e74c3c; }
+        
+        .countdown-box { background: linear-gradient(135deg, #000000, #1a1a2e); border-radius: 20px; padding: 30px; text-align: center; margin: 40px 0; color: white; }
+        .countdown-timer { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .countdown-item { background: rgba(255,255,255,0.1); border-radius: 15px; padding: 15px 25px; text-align: center; }
+        .countdown-number { font-size: 2.5rem; font-weight: 800; color: #ffd700; }
+        .countdown-label { font-size: 0.8rem; text-transform: uppercase; }
+        
+        footer { background: linear-gradient(135deg, #000000 0%, #1a1a2e 100%); padding: 40px 0 20px; margin-top: 50px; color: #e9ecef; }
+        footer a { color: #ccc; text-decoration: none; transition: all 0.3s; }
+        footer a:hover { color: #ffd700; padding-left: 5px; }
+        footer h5 { color: #ffd700; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="fas fa-tags me-2"></i>DISCOUNT ZONE</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Bosh sahifa</a></li>
+                    <li class="nav-item"><a class="nav-link" href="rolexsoatler.html">Rolex</a></li>
+                    <li class="nav-item"><a class="nav-link" href="smartwtch.html">Smart</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mexaniksoat.html">Mexanik</a></li>
+                    <li class="nav-item"><a class="nav-link active text-danger fw-bold" href="chegirmasoat.html">Chegirmalar</a></li>
+                    <li>            <div class="d-flex align-items-center gap-3">
+                <a href="savat.html" class="text-white position-relative fs-5">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.6rem;">0</span>
+                </a>
+                <a href="adminpanel.html" id="adminLink" class="btn btn-gold btn-sm px-3" style="display: none;">Admin</a>
+                
+                <!-- Foydalanuvchi dropdown menyusi (Kirish/Chiqish) -->
+                <div class="dropdown user-dropdown">
+                    <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="background: transparent; border: 1px solid #ffd700; color: #ffd700; border-radius: 50px; padding: 5px 15px;">
+                        <i class="fas fa-user me-1"></i> <span id="userNameDisplay">Profil</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
+                        <li id="loginMenuItem"><a class="dropdown-item" href="admin.html"><i class="fas fa-sign-in-alt me-2"></i>Chiqish</a></li>
+                        <li id="logoutMenuItem" style="display: none;"><a class="dropdown-item" href="#" onclick="logoutFromSite()"><i class="fas fa-sign-out-alt me-2"></i>Chiqish</a></li>
+                    </ul>
+                </div>
+            </div></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="discount-header">
+        <div class="container">
+            <h1 class="animate__animated animate__flash animate__infinite"><i class="fas fa-fire me-3"></i>MEGA CHEGIRMA!</h1>
+            <p class="animate__animated animate__fadeInUp">Barcha soatlarga -50% CHEGIRMA! Faqat bugun!</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="countdown-box animate__animated animate__pulse animate__infinite">
+            <h3><i class="fas fa-hourglass-half me-2"></i>Aksiya tugashiga qolgan vaqt</h3>
+            <div class="countdown-timer mt-4">
+                <div class="countdown-item"><div class="countdown-number" id="days">00</div><div class="countdown-label">Kun</div></div>
+                <div class="countdown-item"><div class="countdown-number" id="hours">00</div><div class="countdown-label">Soat</div></div>
+                <div class="countdown-item"><div class="countdown-number" id="minutes">00</div><div class="countdown-label">Daqiqa</div></div>
+                <div class="countdown-item"><div class="countdown-number" id="seconds">00</div><div class="countdown-label">Sekund</div></div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Chegirmali soat 1 -->
+            <div class="col-md-4">
+                <div class="card">
+                    <span class="badge-sale"><i class="fas fa-tag me-1"></i>-50%</span>
+                    <img src="https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?auto=format&fit=crop&q=80&w=500" class="card-img-top" alt="Classic Brown">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Classic Brown Leather</h5>
+                        <p class="card-text">Haqiqiy teri bilaguzuk, mexanik harakat</p>
+                        <p class="mb-2"><span class="old-price">$400</span> <span class="new-price ms-2">$200</span></p>
+                        <button class="btn-discount text-white"><i class="fas fa-shopping-cart me-2"></i>Ulgurib qoling!</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chegirmali soat 2 -->
+            <div class="col-md-4">
+                <div class="card">
+                    <span class="badge-sale"><i class="fas fa-tag me-1"></i>-50%</span>
+                    <img src="https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?auto=format&fit=crop&q=80&w=500" class="card-img-top" alt="Sport Chrono">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Sport Chronograph</h5>
+                        <p class="card-text">Xronograf, 50m suv o'tkazmaslik</p>
+                        <p class="mb-2"><span class="old-price">$600</span> <span class="new-price ms-2">$300</span></p>
+                        <button class="btn-discount text-white"><i class="fas fa-shopping-cart me-2"></i>Ulgurib qoling!</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chegirmali soat 3 -->
+            <div class="col-md-4">
+                <div class="card">
+                    <span class="badge-sale"><i class="fas fa-tag me-1"></i>-50%</span>
+                    <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&q=80&w=500" class="card-img-top" alt="Luxury Gold">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Luxury Gold Edition</h5>
+                        <p class="card-text">18K oltin qoplama, safir oyna</p>
+                        <p class="mb-2"><span class="old-price">$1200</span> <span class="new-price ms-2">$600</span></p>
+                        <button class="btn-discount text-white"><i class="fas fa-shopping-cart me-2"></i>Ulgurib qoling!</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chegirmali soat 4 -->
+            <div class="col-md-4">
+                <div class="card">
+                    <span class="badge-sale"><i class="fas fa-tag me-1"></i>-50%</span>
+                    <img src="https://images.unsplash.com/photo-1533139502658-0198f920d8e8?auto=format&fit=crop&q=80&w=500" class="card-img-top" alt="Diver Pro">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Diver Professional</h5>
+                        <p class="card-text">200m suv o'tkazmaslik, keramik bezel</p>
+                        <p class="mb-2"><span class="old-price">$800</span> <span class="new-price ms-2">$400</span></p>
+                        <button class="btn-discount text-white"><i class="fas fa-shopping-cart me-2"></i>Ulgurib qoling!</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chegirmali soat 5 -->
+            <div class="col-md-4">
+                <div class="card">
+                    <span class="badge-sale"><i class="fas fa-tag me-1"></i>-50%</span>
+                    <img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&q=80&w=500" class="card-img-top" alt="Smart Ultra">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Smart Watch Ultra</h5>
+                        <p class="card-text">GPS, yurak monitoringi, AMOLED ekran</p>
+                        <p class="mb-2"><span class="old-price">$500</span> <span class="new-price ms-2">$250</span></p>
+                        <button class="btn-discount text-white"><i class="fas fa-shopping-cart me-2"></i>Ulgurib qoling!</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chegirmali soat 6 -->
+            <div class="col-md-4">
+                <div class="card">
+                    <span class="badge-sale"><i class="fas fa-tag me-1"></i>-50%</span>
+                    <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&q=80&w=500" class="card-img-top" alt="Elegant Rose">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Elegant Rose Gold</h5>
+                        <p class="card-text">Atirgul oltin, italyan charm bilaguzuk</p>
+                        <p class="mb-2"><span class="old-price">$700</span> <span class="new-price ms-2">$350</span></p>
+                        <button class="btn-discount text-white"><i class="fas fa-shopping-cart me-2"></i>Ulgurib qoling!</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Chegirma haqida ma'lumot -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="bg-white border rounded-4 p-4 text-center shadow-sm">
+                    <h3 class="mb-3"><i class="fas fa-gift text-danger me-2"></i>Chegirma shartlari</h3>
+                    <p>Chegirma faqat bugungi kun uchun amal qiladi! Barcha mahsulotlar original va 2 yillik kafolat bilan ta'minlanadi. Yetkazib berish bepul. Cheklangan miqdorda! Ulgurib qoling!</p>
+                    <div class="row mt-4">
+                        <div class="col-md-3 col-6">
+                            <i class="fas fa-truck fa-2x text-danger mb-2"></i>
+                            <h6>Bepul yetkazib berish</h6>
+                        </div>
+                        <div class="col-md-3 col-6">
+                            <i class="fas fa-shield-alt fa-2x text-danger mb-2"></i>
+                            <h6>2 yil kafolat</h6>
+                        </div>
+                        <div class="col-md-3 col-6">
+                            <i class="fas fa-undo-alt fa-2x text-danger mb-2"></i>
+                            <h6>30 kun ichida almashtirish</h6>
+                        </div>
+                        <div class="col-md-3 col-6">
+                            <i class="fas fa-credit-card fa-2x text-danger mb-2"></i>
+                            <h6>Bo'lib to'lash imkoniyati</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5><i class="fas fa-tags me-2"></i>Discount Zone</h5>
+                    <p class="small">Eng yaxshi narxlarda sifatli soatlar. Aksiyalar va chegirmalarni kuzatib boring!</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Menyu</h5>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="index.html">Bosh sahifa</a></li>
+                        <li class="mb-2"><a href="rolexsoatler.html">Rolex soatlar</a></li>
+                        <li class="mb-2"><a href="smartwtch.html">Smart watch</a></li>
+                        <li class="mb-2"><a href="mexaniksoat.html">Mexanik soatlar</a></li>
+                        <li class="mb-2"><a href="chegirmasoat.html">Chegirmalar</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Bog'lanish</h5>
+                    <p class="small"><i class="fas fa-phone me-2"></i> +998 90 123 45 67</p>
+                    <p class="small"><i class="fas fa-envelope me-2"></i> discount@watchzone.uz</p>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p class="small mb-0">&copy; 2025 Watch Zone - Chegirmalar. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Taymer funksiyasi
+        function startCountdown() {
+            const targetDate = new Date();
+            targetDate.setHours(23, 59, 59, 999);
+
+            function updateCountdown() {
+                const now = new Date();
+                const diff = targetDate - now;
+
+                if (diff <= 0) {
+                    document.getElementById('days').innerText = '00';
+                    document.getElementById('hours').innerText = '00';
+                    document.getElementById('minutes').innerText = '00';
+                    document.getElementById('seconds').innerText = '00';
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('days').innerText = String(days).padStart(2, '0');
+                document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+                document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        }
+
+        startCountdown();
+
+        // Sotib olish tugmasi
+        document.querySelectorAll('.btn-discount').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check me-2"></i>Buyurtma qabul qilindi!';
+                this.style.background = 'linear-gradient(135deg, #28a745, #20c997)';
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.style.background = 'linear-gradient(135deg, #e74c3c, #c0392b)';
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>
